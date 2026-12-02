@@ -40,8 +40,8 @@ android {
         applicationId = "com.shibi.orbis"
         minSdk = 31
         targetSdk = 36
-        versionCode = 33
-        versionName = "0.8.6"
+        versionCode = 34
+        versionName = "0.8.7"
     }
 
     splits {
