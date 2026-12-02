@@ -32,9 +32,9 @@
       "libm.so",
       "libc.so"
     ],
-    "ours_sha256": "f89748e987ad237f85dfeb41d1fc1fa46e65761240abccf2e15603ace08f5d45",
-    "ours_size": 15917336,
-    "size_change": "+0.22%",
+    "ours_sha256": "b181dae7cb568488c795fa36070d5c2ab1dddefd66c8bba896d28fc9d540612d",
+    "ours_size": 15922216,
+    "size_change": "+0.25%",
     "upstream_jar_url": "https://repo1.maven.org/maven2/org/libtorrent4j/libtorrent4j-android-arm64/2.1.0-39/libtorrent4j-android-arm64-2.1.0-39.jar",
     "upstream_size": 15883152,
     "upstream_so_sha256": "6428158f8e012f048f85eb790317e55cf8557ba4018d53e543e86dd9c25cef2f"
@@ -53,10 +53,10 @@
     "NDK_URL": "https://dl.google.com/android/repository/android-ndk-r29-linux.zip",
     "NDK_VERSION": "r29",
     "OPENSSL_NO_OPTS": "no-deprecated no-shared no-makedepend no-static-engine no-stdio no-posix-io no-ui-console no-zlib no-zlib-dynamic -fno-strict-aliasing -fvisibility=hidden -O3",
-    "OPENSSL_SHA256": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
-    "OPENSSL_SOURCE_DATE_EPOCH": "1790640000",
-    "OPENSSL_URL": "https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz",
-    "OPENSSL_VERSION": "3.5.9",
+    "OPENSSL_SHA256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+    "OPENSSL_SOURCE_DATE_EPOCH": "1796083200",
+    "OPENSSL_URL": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+    "OPENSSL_VERSION": "3.5.10",
     "RUNNER": "ubuntu-24.04",
     "UPSTREAM_JAR_SHA256_arm64-v8a": "59aa4c32c0dc62c95e24c2e3fdf805624625a1f8214e2442fae492e381ecbbdc",
     "UPSTREAM_JAR_SHA256_armeabi-v7a": "914157778f514661aabe4d3e72451c1d3004401ce6659407ab7ce94a3f273fbc",
@@ -71,16 +71,16 @@
     "2.1.0.0"
   ],
   "openssl_strings": [
-    "3.5.9 29 Sep 2026"
+    "3.5.10 1 Dec 2026"
   ],
   "repeat": "1",
   "runner": {
     "image_os": "ubuntu24",
-    "image_version": "20261101.360.1",
+    "image_version": "20261122.23.1",
     "label": "ubuntu-24.04"
   },
-  "sha256": "f89748e987ad237f85dfeb41d1fc1fa46e65761240abccf2e15603ace08f5d45",
-  "size": 15917336,
+  "sha256": "b181dae7cb568488c795fa36070d5c2ab1dddefd66c8bba896d28fc9d540612d",
+  "size": 15922216,
   "submodules": [
     "24a3adf35d3e689bde700371337aad61b160bafa swig/deps/libtorrent (v2.0.11-674-g24a3adf35)",
     "a57d4d36923c5fafa9698e14be16b8bc2913700a swig/deps/libtorrent/deps/asio-gnutls (heads/master)",
@@ -90,17 +90,17 @@
     "5948a4162d37bc213d6051b67ee2876ccc5a99a6 swig/deps/libtorrent/deps/libdatachannel/deps/libjuice (v1.7.0)",
     "ee1a77c9f9dc02c42bda9901038c500c5efe4cfa swig/deps/libtorrent/deps/libdatachannel/deps/libsrtp (ee1a77c)",
     "94899e0b926ac1b0f4750bfbd495167b4a6ae9ef swig/deps/libtorrent/deps/libdatachannel/deps/plog (94899e0)",
-    "fec583d54493f879d2ae44a743423bf8a04371ab swig/deps/libtorrent/deps/libdatachannel/deps/usrsctp (heads/master)",
+    "fec583d54493f879d2ae44a743423bf8a04371ab swig/deps/libtorrent/deps/libdatachannel/deps/usrsctp (fec583d)",
     "105cce59972f925a33aa6b1c3109e4cd3caf583d swig/deps/libtorrent/deps/try_signal (heads/master)",
     "94dc46cccb6fec42072cb193b8a92a1dc84efca0 swig/deps/libtorrent/simulation/libsimulator (remotes/origin/set_option-38-g94dc46c)"
   ],
   "workflow": {
-    "commit": "3edb9b9907c9d6334e9990a75c7b45b2b00dea33",
+    "commit": "fb192951ddc4377f367603c9a93b4eddd6901d1f",
     "event": "workflow_dispatch",
-    "head_commit": "3edb9b9907c9d6334e9990a75c7b45b2b00dea33",
+    "head_commit": "fb192951ddc4377f367603c9a93b4eddd6901d1f",
     "ref": "refs/heads/main",
     "repository": "shibicb72-design/Orbis",
     "run_attempt": "1",
-    "run_id": "43144313707"
+    "run_id": "46862644701"
   }
 }
