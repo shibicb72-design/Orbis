@@ -50,7 +50,7 @@ class LicenceEntry(
  */
 object Licences {
     const val LIBTORRENT4J_VERSION = "2.1.0-39"
-    const val OPENSSL_VERSION = "3.5.9"
+    const val OPENSSL_VERSION = "3.5.10"
     const val ANDROID_COMPONENTS_VERSION = "161.0"
     const val ZXING_VERSION = "3.5.4"
 
