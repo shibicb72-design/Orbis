@@ -1,7 +1,7 @@
 # SHA-256 of every committed libtorrent4j.so. Checked by the Gradle task verifyTorrentNatives (runs before every build).
-# Source: workflow run 43144313707 (Torrent natives, workflow_dispatch on refs/heads/main) at commit
-# 3edb9b9907c9d6334e9990a75c7b45b2b00dea33, repeat-1 artifacts, unmodified. Runner image ubuntu24 20261101.360.1.
-# https://github.com/shibicb72-design/Orbis/actions/runs/43144313707
-f89748e987ad237f85dfeb41d1fc1fa46e65761240abccf2e15603ace08f5d45  app/src/main/jniLibs/arm64-v8a/libtorrent4j.so
-ac79d372b9ab219d8bf87767d48272178b117b106a103282dd566a9b159e6313  app/src/main/jniLibs/armeabi-v7a/libtorrent4j.so
-dbaf0fd5da46202fd90c0c79416961cca896aafe00a1a1e86be5f62c97eb47f9  app/src/main/jniLibs/x86_64/libtorrent4j.so
+# Source: workflow run 46862644701 (Torrent natives, workflow_dispatch on refs/heads/main) at commit
+# fb192951ddc4377f367603c9a93b4eddd6901d1f, repeat-1 artifacts, unmodified. Runner image ubuntu24 20261122.23.1.
+# https://github.com/shibicb72-design/Orbis/actions/runs/46862644701
+b181dae7cb568488c795fa36070d5c2ab1dddefd66c8bba896d28fc9d540612d  app/src/main/jniLibs/arm64-v8a/libtorrent4j.so
+808d22fc9995db327ecb40a647626e86f7ae88c9bf7bc6763e51336c18a37c21  app/src/main/jniLibs/armeabi-v7a/libtorrent4j.so
+3ed500e143b8f3b8312dd06490fd4854147c9842f8cfda7a9d1c9455d5073a76  app/src/main/jniLibs/x86_64/libtorrent4j.so

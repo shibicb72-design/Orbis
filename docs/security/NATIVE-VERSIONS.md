@@ -14,9 +14,9 @@ removed once the bundled libtorrent is current.
 | Component | Version | Source |
 |---|---|---|
 | libtorrent4j Java API | 2.1.0-39 | Maven Central, `org.libtorrent4j:libtorrent4j` (upstream build) |
-| libtorrent4j native library (`libtorrent4j.so`) | built from libtorrent4j `da7d240` (tag `v2.1.0-39`) | ours: `app/src/main/jniLibs/<abi>/`, Torrent natives run 43144313707 on `main` |
+| libtorrent4j native library (`libtorrent4j.so`) | built from libtorrent4j `da7d240` (tag `v2.1.0-39`) | ours: `app/src/main/jniLibs/<abi>/`, Torrent natives run 46862644701 on `main` |
 | libtorrent | 2.1.0.0 (a 2.1.0-line snapshot, commit `24a3adf`, 2026-01-25) | inside `libtorrent4j.so` |
-| OpenSSL | 3.5.9 (29 Sep 2026) | statically linked into `libtorrent4j.so` |
+| OpenSSL | 3.5.10 (1 Dec 2026) | statically linked into `libtorrent4j.so` |
 
 Upstream's native jars (`libtorrent4j-android-arm64`, `-arm`, `-x86_64`) are no longer dependencies. The Java jar
 loads the library by name (`System.loadLibrary("torrent4j")`), so `jniLibs/<abi>/libtorrent4j.so` takes their place
@@ -28,22 +28,23 @@ replaced by these.
 
 ### Shipped files
 
-From Torrent natives run [43144313707](https://github.com/shibicb72-design/Orbis/actions/runs/43144313707)
-(`workflow_dispatch`, `refs/heads/main`, commit `3edb9b9907c9d6334e9990a75c7b45b2b00dea33`, runner image ubuntu24
-20261101.360.1, every job green), repeat-1 artifacts, unmodified:
+From Torrent natives run [46862644701](https://github.com/shibicb72-design/Orbis/actions/runs/46862644701)
+(`workflow_dispatch`, `refs/heads/main`, commit `fb192951ddc4377f367603c9a93b4eddd6901d1f`, runner image ubuntu24
+20261122.23.1; every job green after one rerun: the armeabi-v7a repeat-2 compare step failed on a Maven Central
+download error and passed when rerun), repeat-1 artifacts, unmodified:
 
 | ABI | File | SHA-256 | size |
 |---|---|---|---|
-| arm64-v8a | `app/src/main/jniLibs/arm64-v8a/libtorrent4j.so` | `f89748e987ad237f85dfeb41d1fc1fa46e65761240abccf2e15603ace08f5d45` | 15917336 |
-| armeabi-v7a | `app/src/main/jniLibs/armeabi-v7a/libtorrent4j.so` | `ac79d372b9ab219d8bf87767d48272178b117b106a103282dd566a9b159e6313` | 13766304 |
-| x86_64 | `app/src/main/jniLibs/x86_64/libtorrent4j.so` | `dbaf0fd5da46202fd90c0c79416961cca896aafe00a1a1e86be5f62c97eb47f9` | 16385928 |
+| arm64-v8a | `app/src/main/jniLibs/arm64-v8a/libtorrent4j.so` | `b181dae7cb568488c795fa36070d5c2ab1dddefd66c8bba896d28fc9d540612d` | 15922216 |
+| armeabi-v7a | `app/src/main/jniLibs/armeabi-v7a/libtorrent4j.so` | `808d22fc9995db327ecb40a647626e86f7ae88c9bf7bc6763e51336c18a37c21` | 13771600 |
+| x86_64 | `app/src/main/jniLibs/x86_64/libtorrent4j.so` | `3ed500e143b8f3b8312dd06490fd4854147c9842f8cfda7a9d1c9455d5073a76` | 16390120 |
 
 Before they were committed: each `BUILDINFO.json` said `workflow_dispatch`, `refs/heads/main`, that commit and that
-run id; each `.so` matched its `.sha256`, the run's summary table and the repeat-2 build; and
-`scripts/check_torrent_natives.py` (`OpenSSL 3.5.9 29 Sep 2026`, `libtorrent/2.1.0.0`) and
-`scripts/compare_torrent_natives.py` (against upstream's jars, hash-checked; imports with exactly the threads
-change) passed on each. The hashes are the same as those of PR #46's green `pull_request` run 43142616124 at
-`a92d283` (head `abb173c`) on the same runner image, so the build reproduced across the two runs.
+run id; each `.so` matched its `.sha256` file and its repeat-2 build (byte-identical, checked on 2026-12-02); and
+`scripts/check_torrent_natives.py --min-openssl 3.5.10 --libtorrent 2.1.0.0 --checksums` passed on the three copied
+files (`OpenSSL 3.5.10 1 Dec 2026`, `libtorrent/2.1.0.0`). The workflow's `scripts/compare_torrent_natives.py` step
+(against upstream's jars) is the run's own check; it was not re-run for this record. The hashes differ from PR #46's
+(`pull_request` run 43142616124 at `a92d283`, OpenSSL 3.5.9) because the OpenSSL version changed.
 
 Where it is checked:
 - `native/libtorrent4j/CHECKSUMS.sha256` lists the three files. The Gradle task `verifyTorrentNatives`
@@ -73,8 +74,8 @@ submodule's `version.hpp` defines `LIBTORRENT_VERSION "2.1.0.0"`, which matches.
 ## Upstream state
 
 - libtorrent4j 2.1.0-39 (2026-02-07) is the newest release on Maven Central and GitHub. Upgrading is not possible.
-- The newest OpenSSL 3.5.x tag is `openssl-3.5.9` (2026-09-29). Advisories were fixed in 3.5.6 to 3.5.9; upstream's
-  natives (3.5.5) are behind, ours (3.5.9) are current.
+- The newest OpenSSL 3.5.x tag is `openssl-3.5.10` (2026-12-01). Advisories were fixed in 3.5.6 to 3.5.9; upstream's
+  natives (3.5.5) are behind, ours (3.5.10) are current.
 - libtorrent itself has newer tags (`v2.1.1`, `v2.1.2`). Moving to them was PR 7b (OD-4 approved). It is stopped:
   the libtorrent4j 2.1.0-39 bindings do not fit libtorrent 2.1.2 without a libtorrent4j fork. See "libtorrent
   2.1.2 (PR 7b): stopped" below. The build pipeline changes OpenSSL only.
@@ -124,8 +125,8 @@ Orbis.
    change). See "How the natives are built" below.
 3. Security PR 7 (done): ship those natives (run 43070920772), update `versions.env` (`OPENSSL_VERSION=3.5.9`,
    `SOURCE=orbis-ci`, `RUN_ID`) and this file, and drop `--warn-only openssl` from the Engine currency workflow, so
-   an OpenSSL release turns it red. Since then the shipped natives are the thread-support build of #46 (run
-   43144313707).
+   an OpenSSL release turns it red. Since then the shipped natives are the thread-support build of #46, now
+   with OpenSSL 3.5.10 (run 46862644701; before that OpenSSL 3.5.9, run 43144313707).
 4. Security PR 7b: libtorrent 2.1.2 (OD-4). Stopped before any build (below): it needs a libtorrent4j fork, a new
    owner decision. Its other half, the #37 follow-ups (checksum check on the packaged libraries, no `jniLibs`
    outside `src/main`, the review rule), shipped on its own.
@@ -205,7 +206,7 @@ one), each built twice (`repeat: [1, 2]`).
 |---|---|---|---|
 | libtorrent4j | `da7d2403f06a0939bc2c51a88e67a6c4a85512ef` (tag `v2.1.0-39`) | commit id asserted after checkout | the tag (`git ls-remote`) |
 | libtorrent submodule | `24a3adf35d3e689bde700371337aad61b160bafa` (`version.hpp` 2.1.0.0) | commit id asserted (tree entry and checkout) | `git ls-tree` at the libtorrent4j commit |
-| OpenSSL 3.5.9 | GitHub release tarball | SHA-256 `603f5602...859a` | `openssl-3.5.9.tar.gz.sha256` on the GitHub release and on www.openssl.org (they agree) |
+| OpenSSL 3.5.10 | GitHub release tarball | SHA-256 `809c7302...ca03` | `OPENSSL_SHA256` in `build.env` (set by #176 for the 3.5.10 release; the release's `.sha256` file was not re-checked for this record) |
 | Boost 1.90.0 | `https://archives.boost.io/release/1.90.0/source/boost_1_90_0.tar.gz` (upstream's URL) | SHA-256 `5e93d582...eea9` | https://www.boost.org/releases/1.90.0/ and `boost_1_90_0.tar.gz.json` next to the file |
 | NDK r29 | `https://dl.google.com/android/repository/android-ndk-r29-linux.zip` (upstream's URL) | size 783549481, SHA-1 `87e2bb7e...c30b`, SHA-256 `4abbbcdc...8ecf` | Google publishes SHA-1 only: https://dl.google.com/android/repository/repository2-3.xml ("NDK (Side by side) 29.0.14206865") and https://github.com/android/ndk/wiki/Unsupported-Downloads. The SHA-256 was computed from a download whose size and SHA-1 matched. |
 
@@ -278,7 +279,7 @@ Not proven: that upstream's Maven jars were produced by this `android.yml` (like
 
 ### Checks on every build
 
-- `scripts/check_torrent_natives.py --min-openssl 3.5.9 --libtorrent 2.1.0.0 --abis <abi>`: exactly one OpenSSL
+- `scripts/check_torrent_natives.py --min-openssl 3.5.10 --libtorrent 2.1.0.0 --abis <abi>`: exactly one OpenSSL
   version string, not below the minimum, and `libtorrent/2.1.0.0`.
 - `scripts/compare_torrent_natives.py --abi <abi>`: downloads upstream's native jar for the ABI from Maven Central,
   checks the jar SHA-256 and the inner `.so` SHA-256 against `build.env`, then requires the same exported
